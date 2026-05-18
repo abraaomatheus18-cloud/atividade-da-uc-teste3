@@ -1,0 +1,188 @@
+/* =========================
+   RESET
+========================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Roboto',sans-serif;
+    background:linear-gradient(135deg,#23093f,#3e1468,#6a1bb0);
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* =========================
+   TOPO
+========================= */
+.top-wave{
+    position:absolute;
+    top:0;
+    width:100%;
+    z-index:1;
+}
+
+.top-wave svg{
+    width:100%;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.page{
+    max-width:1100px;
+    margin:auto;
+    padding:30px;
+    min-height:100vh;
+    position:relative;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    min-height:100vh;
+    gap:40px;
+    z-index:2;
+    position:relative;
+}
+
+.hero-text{
+    max-width:600px;
+}
+
+.hero-text h1{
+    font-family:'Oswald',sans-serif;
+    font-size:clamp(4rem,12vw,9rem);
+    line-height:.95;
+    text-transform:uppercase;
+    text-shadow:0 10px 20px rgba(0,0,0,.4);
+}
+
+.hero-text span{
+    display:inline-block;
+    margin-top:18px;
+    background:#d12df0;
+    padding:14px 35px;
+    border-radius:12px;
+    font-size:1.3rem;
+    font-weight:700;
+    transform:rotate(-2deg);
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+.hero img{
+    width:420px;
+    animation:float 4s ease-in-out infinite;
+}
+
+/* =========================
+   CARDS
+========================= */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    margin-top:60px;
+}
+
+.card{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:20px;
+    padding:30px;
+    transition:.4s;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    background:rgba(255,255,255,.12);
+}
+
+.card h2{
+    color:#ff70ff;
+    margin-bottom:15px;
+    font-family:'Oswald',sans-serif;
+    font-size:2rem;
+}
+
+.card p{
+    line-height:1.7;
+    font-size:1.05rem;
+}
+
+/* =========================
+   CITAÇÃO
+========================= */
+.quote{
+    margin:70px auto;
+    max-width:800px;
+    text-align:center;
+    background:rgba(255,255,255,.06);
+    border-left:6px solid #ff42f6;
+    padding:40px;
+    border-radius:20px;
+}
+
+.quote p{
+    font-size:1.5rem;
+    font-style:italic;
+    margin-bottom:15px;
+}
+
+.quote strong{
+    color:#ff7cff;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:16px 35px;
+    border-radius:60px;
+    background:#fff;
+    color:#4a1475;
+    font-weight:700;
+    text-decoration:none;
+    transition:.35s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+}
+
+/* =========================
+   ANIMAÇÕES
+========================= */
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-18px);}
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+@media(max-width:900px){
+
+.hero{
+    flex-direction:column;
+    text-align:center;
+}
+
+.hero img{
+    width:280px;
+}
+
+.hero-text h1{
+    font-size:4rem;
+}
+}

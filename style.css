@@ -1,188 +1,331 @@
-/* =========================
-   RESET
-========================= */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+/* =========================================
+   1. RESET E CONFIGURAÇÕES GERAIS
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
-    font-family:'Roboto',sans-serif;
-    background:linear-gradient(135deg,#23093f,#3e1468,#6a1bb0);
-    color:#fff;
-    overflow-x:hidden;
+:root {
+    --bg-deep: #1A0B2E;       /* Roxo profundo midnight */
+    --bg-card: #25123E;       /* Roxo intermediário para caixas */
+    --accent-magenta: #C026D3; /* Magenta para elementos de destaque */
+    --accent-purple: #7E22CE;  /* Roxo vibrante */
+    --text-pure: #FFFFFF;     /* Texto principal */
+    --text-muted: #BAA1E6;    /* Lilás suave para subtextos */
+    --text-body: #D1D5DB;     /* Cinza claro para leitura longa */
 }
 
-/* =========================
-   TOPO
-========================= */
-.top-wave{
-    position:absolute;
-    top:0;
-    width:100%;
-    z-index:1;
+body, html {
+    height: 100%;
+    background-color: var(--bg-deep);
+    color: var(--text-pure);
+    font-family: 'Roboto', sans-serif;
+    overflow-x: hidden;
 }
 
-.top-wave svg{
-    width:100%;
+/* =========================================
+   2. COMPONENTE: ONDA DO TOPO & DECORAÇÕES
+   ========================================= */
+.onda-topo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    line-height: 0;
+    z-index: 10;
 }
 
-/* =========================
-   CONTAINER
-========================= */
-.page{
-    max-width:1100px;
-    margin:auto;
-    padding:30px;
-    min-height:100vh;
-    position:relative;
+.onda-topo svg {
+    width: 100%;
+    height: auto;
 }
 
-/* =========================
-   HERO
-========================= */
-.hero{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    min-height:100vh;
-    gap:40px;
-    z-index:2;
-    position:relative;
+/* Gráfico Simulado em Vetor */
+.grafico-vetorial {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(192, 38, 211, 0.2);
+    padding: 30px;
+    border-radius: 12px;
+    margin: 30px 0;
 }
 
-.hero-text{
-    max-width:600px;
+/* =========================================
+   3. ESTRUTURA E LAYOUT DAS PÁGINAS
+   ========================================= */
+.pagina-container {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
-.hero-text h1{
-    font-family:'Oswald',sans-serif;
-    font-size:clamp(4rem,12vw,9rem);
-    line-height:.95;
-    text-transform:uppercase;
-    text-shadow:0 10px 20px rgba(0,0,0,.4);
+.container-capa {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
 }
 
-.hero-text span{
-    display:inline-block;
-    margin-top:18px;
-    background:#d12df0;
-    padding:14px 35px;
-    border-radius:12px;
-    font-size:1.3rem;
-    font-weight:700;
-    transform:rotate(-2deg);
-    box-shadow:0 10px 30px rgba(0,0,0,.35);
+.conteudo {
+    position: relative;
+    z-index: 15;
+    padding-top: 180px; /* Espaço para não cobrir a onda */
 }
 
-.hero img{
-    width:420px;
-    animation:float 4s ease-in-out infinite;
+/* =========================================
+   4. TIPOGRAFIA E ELEMENTOS DE TEXTO
+   ========================================= */
+.titulo-capa {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(3rem, 10vw, 6.5rem);
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 20px;
 }
 
-/* =========================
-   CARDS
-========================= */
-.cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:25px;
-    margin-top:60px;
+.titulo-capa span {
+    color: var(--accent-magenta);
 }
 
-.card{
-    background:rgba(255,255,255,.08);
-    backdrop-filter:blur(12px);
-    border:1px solid rgba(255,255,255,.15);
-    border-radius:20px;
-    padding:30px;
-    transition:.4s;
-    box-shadow:0 10px 25px rgba(0,0,0,.25);
+.faixa-subtitulo {
+    display: inline-block;
+    background-color: var(--accent-magenta);
+    padding: 12px 35px;
+    transform: rotate(-1deg);
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    margin-bottom: 50px;
 }
 
-.card:hover{
-    transform:translateY(-10px);
-    background:rgba(255,255,255,.12);
+.subtitulo-capa {
+    font-size: clamp(1.1rem, 3vw, 1.8rem);
+    text-transform: uppercase;
+    font-weight: 700;
 }
 
-.card h2{
-    color:#ff70ff;
-    margin-bottom:15px;
-    font-family:'Oswald',sans-serif;
-    font-size:2rem;
+.titulo-sessao {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    color: var(--text-pure);
+    border-left: 6px solid var(--accent-magenta);
+    padding-left: 15px;
 }
 
-.card p{
-    line-height:1.7;
-    font-size:1.05rem;
+.texto-informativo p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin-bottom: 22px;
+    color: var(--text-body);
+    text-align: justify;
 }
 
-/* =========================
-   CITAÇÃO
-========================= */
-.quote{
-    margin:70px auto;
-    max-width:800px;
-    text-align:center;
-    background:rgba(255,255,255,.06);
-    border-left:6px solid #ff42f6;
-    padding:40px;
-    border-radius:20px;
+.texto-informativo strong {
+    color: var(--text-pure);
 }
 
-.quote p{
-    font-size:1.5rem;
-    font-style:italic;
-    margin-bottom:15px;
+/* Destaque para Leis/Penas */
+.alerta-juridico {
+    background: rgba(192, 38, 211, 0.12);
+    border-left: 4px solid var(--accent-magenta);
+    padding: 20px;
+    border-radius: 0 8px 8px 0;
+    margin: 25px 0;
 }
 
-.quote strong{
-    color:#ff7cff;
+/* --- Box de Citação Profissional --- */
+.box-citacao {
+    position: relative;
+    margin: 45px 0;
+    padding: 35px 40px;
+    background-color: var(--bg-card);
+    border-radius: 16px;
+    border: 1px solid rgba(186, 161, 230, 0.15);
+    text-align: center;
 }
 
-/* =========================
-   BOTÕES
-========================= */
-.btn{
-    display:inline-block;
-    margin-top:30px;
-    padding:16px 35px;
-    border-radius:60px;
-    background:#fff;
-    color:#4a1475;
-    font-weight:700;
-    text-decoration:none;
-    transition:.35s;
+.aspas-icone {
+    color: var(--accent-magenta);
+    font-size: 2rem;
+    opacity: 0.4;
+    margin-bottom: 10px;
 }
 
-.btn:hover{
-    transform:scale(1.08);
+.texto-quote {
+    font-size: 1.25rem;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: var(--text-pure);
 }
 
-/* =========================
-   ANIMAÇÕES
-========================= */
-@keyframes float{
-    0%,100%{transform:translateY(0);}
-    50%{transform:translateY(-18px);}
+.autor-quote {
+    display: block;
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
 }
 
-/* =========================
-   RESPONSIVO
-========================= */
-@media(max-width:900px){
-
-.hero{
-    flex-direction:column;
-    text-align:center;
+/* --- Lista de Sinais de Alerta --- */
+.lista-sinais {
+    list-style: none;
+    margin-top: 25px;
 }
 
-.hero img{
-    width:280px;
+.lista-sinais li {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: var(--bg-card);
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-purple);
+    transition: transform 0.2s ease;
 }
 
-.hero-text h1{
-    font-size:4rem;
+.lista-sinais li:hover {
+    transform: translateX(5px);
+    border-left-color: var(--accent-magenta);
 }
+
+.lista-sinais li strong {
+    color: var(--text-muted);
+    display: block;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+/* =========================================
+   5. COMPONENTE: VIOLENTÔMETRO (ESTILIZADO)
+   ========================================= */
+.container-violentometro {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.categoria-item {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 25px;
+    border-top: 5px solid transparent;
+}
+
+.categoria-item.verde { border-top-color: #10B981; }
+.categoria-item.amarelo { border-top-color: #F59E0B; }
+.categoria-item.vermelho { border-top-color: #EF4444; }
+
+.categoria-header h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+.categoria-item.verde h3 { color: #10B981; }
+.categoria-item.amarelo h3 { color: #F59E0B; }
+.categoria-item.vermelho h3 { color: #EF4444; }
+
+.categoria-header p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+.lista-sintomas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    list-style: none;
+}
+
+.lista-sintomas li {
+    font-size: 1rem;
+    color: var(--text-body);
+    padding-left: 15px;
+    position: relative;
+}
+
+.lista-sintomas li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--accent-magenta);
+    font-weight: bold;
+}
+
+/* =========================================
+   6. BOTÕES E NAVEGAÇÃO INTERNA
+   ========================================= */
+.navegacao {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 60px;
+    z-index: 20;
+    gap: 20px;
+}
+
+.btn-voltar, .btn-proximo, .btn-comecar {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 1px;
+    padding: 14px 35px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-voltar {
+    color: var(--text-muted);
+    border: 2px solid var(--text-muted);
+    background: transparent;
+}
+
+.btn-voltar:hover {
+    background-color: var(--text-muted);
+    color: var(--bg-deep);
+}
+
+.btn-proximo, .btn-comecar {
+    color: var(--text-pure);
+    background-color: var(--accent-magenta);
+    border: 2px solid var(--accent-magenta);
+    box-shadow: 0 4px 15px rgba(192, 38, 211, 0.4);
+}
+
+.btn-proximo:hover, .btn-comecar:hover {
+    background-color: transparent;
+    color: var(--accent-magenta);
+    box-shadow: 0 4px 15px rgba(192, 38, 211, 0.1);
+}
+
+.btn-comecar {
+    display: inline-block;
+    margin: 0 auto;
+}
+
+/* SVG Path da Onda */
+.onda-path {
+    fill: var(--accent-purple);
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    .conteudo { padding-top: 140px; }
+    .lista-sintomas { grid-template-columns: 1fr; }
+    .navegacao { flex-direction: column-reverse; }
+    .btn-voltar, .btn-proximo { text-align: center; width: 100%; }
 }

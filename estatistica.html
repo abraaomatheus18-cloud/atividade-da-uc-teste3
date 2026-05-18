@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estatísticas - Cartilha Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="pagina-container">
+        <div class="onda-topo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+                <path class="onda-path" fill-opacity="1" d="M0,96L34.3,122.7C68.6,149,137,203,206,192C274.3,181,343,107,411,96C480,85,549,139,617,144C685.7,149,754,107,823,96C891.4,85,960,107,1029,144C1097.1,181,1166,235,1234,234.7C1302.9,235,1371,181,1406,154.7L1440,128L1440,0L1405.7,0C1371.4,0,1303,0,1234,0C1165.7,0,1097,0,1029,0C960,0,891,0,823,0C754.3,0,686,0,617,0C548.6,0,480,0,411,0C342.9,0,274,0,206,0C137.1,0,69,0,34,0L0,0Z"></path>
+            </svg>
+        </div>
+
+        <section class="conteudo">
+            <h2 class="titulo-sessao">Estatísticas Alarmantes</h2>
+
+            <article class="texto-informativo">
+                <p>Os números refletem uma dura realidade no Brasil. O monitoramento de segurança aponta patamares históricos de crimes de gênero. Em 2025, o país contabilizou <strong>1.568 feminicídios confirmados</strong>, representando uma média trágica de mais de <strong>4 mulheres assassinadas por dia</strong>.</p>
+                <p>Análises criminais demonstram que a grande maioria das vítimas não possuía medidas protetivas vigentes e o agressor era um parceiro ou ex-parceiro íntimo.</p>
+            </article>
+
+            <div class="grafico-vetorial">
+                <h3 style="font-family: 'Oswald'; margin-bottom: 20px; text-transform: uppercase; color: var(--text-muted);">Evolução Histórica de Feminicídios no Brasil</h3>
+                <svg viewBox="0 0 500 200" style="width: 100%; height: auto;">
+                    <line x1="50" y1="30" x2="450" y2="30" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                    <line x1="50" y1="80" x2="450" y2="80" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                    <line x1="50" y1="130" x2="450" y2="130" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                    <line x1="50" y1="170" x2="450" y2="170" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" />
+                    
+                    <path d="M 80 145 L 170 125 L 260 100 L 350 75 L 430 40" fill="none" stroke="#C026D3" stroke-width="4" />
+                    
+                    <circle cx="80" cy="145" r="5" fill="#FFFFFF" stroke="#7E22CE" stroke-width="2" />
+                    <circle cx="170" cy="125" r="5" fill="#FFFFFF" stroke="#7E22CE" stroke-width="2" />
+                    <circle cx="260" cy="100" r="5" fill="#FFFFFF" stroke="#7E22CE" stroke-width="2" />
+                    <circle cx="350" cy="75" r="5" fill="#FFFFFF" stroke="#7E22CE" stroke-width="2" />
+                    <circle cx="430" cy="40" r="6" fill="#C026D3" stroke="#FFFFFF" stroke-width="2" />
+                    
+                    <text x="80" y="190" fill="#BAA1E6" font-size="10" text-anchor="middle">2021</text>
+                    <text x="170" y="190" fill="#BAA1E6" font-size="10" text-anchor="middle">2022</text>
+                    <text x="260" y="190" fill="#BAA1E6" font-size="10" text-anchor="middle">2023</text>
+                    <text x="350" y="190" fill="#BAA1E6" font-size="10" text-anchor="middle">2024</text>
+                    <text x="430" y="190" fill="#C026D3" font-size="11" font-weight="bold" text-anchor="middle">2025</text>
+                    
+                    <text x="80" y="135" fill="#FFF" font-size="9" text-anchor="middle">1.341</text>
+                    <text x="170" y="115" fill="#FFF" font-size="9" text-anchor="middle">1.420</text>
+                    <text x="260" y="90" fill="#FFF" font-size="9" text-anchor="middle">1.467</text>
+                    <text x="350" y="65" fill="#FFF" font-size="9" text-anchor="middle">1.498</text>
+                    <text x="430" y="28" fill="#C026D3" font-size="11" font-weight="bold" text-anchor="middle">1.568</text>
+                </svg>
+            </div>
+        </section>
+
+        <div class="navegacao">
+            <a href="sinais-alerta.html" class="btn-voltar">Voltar</a>
+            <a href="ajuda.html" class="btn-proximo">Próxima</a>
+        </div>
+    </main>
+
+</body>
+</html>
